@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  ms-usuarios:
+    build: ./ms-usuarios
+    ports:
+      - "3000:3000"
+
+  ms-catalogo:
+    build: ./ms-catalogo
+    ports:
+      - "3001:3001"
+
+  ms-inventario:
+    build: ./ms-inventario
+    ports:
+      - "3002:3002"
+
+  ms-pedidos:
+    build: ./ms-pedidos
+    ports:
+      - "3003:3003"
+
+  ms-pagos:
+    build: ./ms-pagos
+    ports:
+      - "3004:3004"
+
+  ms-notificaciones:
+    build: ./ms-notificaciones
+    ports:
+      - "3005:3005"
+
+  ms-reportes:
+    build: ./ms-reportes
+    ports:
+      - "3006:3006"
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: holocron
+      POSTGRES_PASSWORD: holocron
+      POSTGRES_DB: holocron_db
+    ports:
+      - "5432:5432"
